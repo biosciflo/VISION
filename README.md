@@ -1,3 +1,20 @@
+<!-- vision-104-start -->
+# VISION — Python release 1.0.4
+
+**[Download the Python 1.0.4 package](https://github.com/biosciflo/VISION/releases/download/V1.0.4/VISION_1_0_4_Python.zip)** · **[Installation and start guide](Python/VISION_1_0_4/README.md)** · **[Release notes](https://github.com/biosciflo/VISION/releases/tag/V1.0.4)**
+
+The latest legacy VISION source is in its own `Python/VISION_1_0_4` folder.
+It includes the Python scripts, GUI files and installation requirements.
+This release is a Python source package; the older Windows and macOS downloads
+remain available in their respective releases. Keep the whole package together
+and follow the linked installation guide before starting the application.
+
+The original user guide below documents an earlier version. Earlier source
+files and releases remain available for reproducing historical work.
+
+---
+<!-- vision-104-end -->
+
 # User Guide for VISION
 ## [Manuscript (biorxiv)](https://www.biorxiv.org/content/10.1101/2024.03.29.587344v1)
 

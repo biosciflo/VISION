@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.py -text
+*.ui -text
+*.png binary
+*.ico binary
+*.md text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+*.cmd -text
