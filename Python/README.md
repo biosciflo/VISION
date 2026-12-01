@@ -1,13 +1,19 @@
 <!-- vision-104-start -->
-# VISION — Python release 1.0.4
+# VISION — version 1.0.4
 
-**[Download the Python 1.0.4 package](https://github.com/biosciflo/VISION/releases/download/V1.0.4/VISION_1_0_4_Python.zip)** · **[Installation and start guide](VISION_1_0_4/README.md)** · **[Release notes](https://github.com/biosciflo/VISION/releases/tag/V1.0.4)**
+**[Release and downloads](https://github.com/biosciflo/VISION/releases/tag/V1.0.4)**
 
-The latest legacy VISION source is in its own `Python/VISION_1_0_4` folder.
-It includes the Python scripts, GUI files and installation requirements.
-This release is a Python source package; the older Windows and macOS downloads
-remain available in their respective releases. Keep the whole package together
-and follow the linked installation guide before starting the application.
+| Download | Start |
+| --- | --- |
+| [Windows x64](https://github.com/biosciflo/VISION/releases/download/V1.0.4/VISION_1_0_4_Windows_x64.zip) | Extract the whole ZIP, then open `VISION/VISION.exe`. Keep the `_internal` folder beside it. |
+| [macOS Intel](https://github.com/biosciflo/VISION/releases/download/V1.0.4/VISION_1_0_4_macOS_Intel.zip) | Extract the ZIP and open `VISION.app`. Apple Silicon needs Rosetta 2; native ARM execution has not been tested. |
+| [Python source](https://github.com/biosciflo/VISION/releases/download/V1.0.4/VISION_1_0_4_Python.zip) | Follow the [Python installation guide](VISION_1_0_4/README.md). |
+
+The Windows and Mac packages include Python and the required libraries. They
+do not need a separate Python installation. The Mac app is ad-hoc signed,
+without an Apple Developer signature or Apple notarization; macOS may require
+app-specific approval through Privacy & Security. See the release notes for
+the startup checks and platform scope, or the [standalone build documentation](../tools/standalone).
 
 The original user guide below documents an earlier version. Earlier source
 files and releases remain available for reproducing historical work.
