@@ -31,11 +31,13 @@ label = 'macOS_Intel' if is_mac else 'Windows_x64'
 name = 'VISION_1_0_4_' + label
 stage = output / name
 stage.mkdir()
+smoke_hook = Path(__file__).resolve().with_name('smoke_hook.py')
+assert smoke_hook.is_file(), smoke_hook
 cmd = [sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean',
        '--onedir', '--windowed', '--name', 'VISION',
        '--distpath', str(output / 'dist'), '--workpath', str(output / 'build'),
        '--specpath', str(output / 'spec'),
-       '--runtime-hook', str(Path(__file__).with_name('smoke_hook.py')),
+       '--runtime-hook', str(smoke_hook),
        '--add-data', str(source / 'ui') + os.pathsep + 'ui']
 for package in ('aicsimageio', 'palettable', 'seaborn_image', 'xmlschema', 'ome_types', 'xsdata'):
     cmd.extend(['--collect-all', package])
