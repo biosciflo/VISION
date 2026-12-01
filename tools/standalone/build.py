@@ -38,8 +38,10 @@ cmd = [sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean',
        '--distpath', str(output / 'dist'), '--workpath', str(output / 'build'),
        '--specpath', str(output / 'spec'),
        '--runtime-hook', str(smoke_hook),
+       '--copy-metadata', 'nd2reader',
        '--add-data', str(source / 'ui') + os.pathsep + 'ui']
-for package in ('aicsimageio', 'palettable', 'seaborn_image', 'xmlschema', 'ome_types', 'xsdata'):
+for package in ('aicsimageio', 'palettable', 'seaborn_image', 'xmlschema', 'ome_types',
+                'xsdata', 'xsdata_pydantic_basemodel'):
     cmd.extend(['--collect-all', package])
 for module in ('skimage.filters._gaussian', 'skimage.filters._window',
                'skimage.filters.thresholding', 'skimage.filters.edges',
@@ -121,10 +123,15 @@ def smoke(binary, cwd, result_name):
     result = output / result_name
     env = dict(os.environ, QT_QPA_PLATFORM='offscreen', MPLBACKEND='Qt5Agg',
                VISION_STARTUP_CHECK='1', VISION_STARTUP_RESULT=str(result))
-    subprocess.run([str(binary)], cwd=cwd, env=env, timeout=90, check=True)
-    report = json.loads(result.read_text())
-    assert report['result'] == 'PASS' and report['frozen'] is True, report
+    process = subprocess.run([str(binary)], cwd=cwd, env=env, timeout=90,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if process.stdout:
+        print(process.stdout.decode(errors='replace'), flush=True)
+    report = json.loads(result.read_text()) if result.exists() else {
+        'result': 'FAIL', 'error': 'No startup result was written',
+        'returncode': process.returncode}
     print(json.dumps(report), flush=True)
+    assert process.returncode == 0 and report['result'] == 'PASS' and report.get('frozen') is True, report
 
 smoke(executable, stage, 'Startup_Check.json')
 archive = output / (name + '.zip')
