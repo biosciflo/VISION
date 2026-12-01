@@ -17,7 +17,7 @@ parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--source-commit', required=True)
 args = parser.parse_args()
 source = args.source.resolve()
-output = args.output.resolve()
+output = Path(os.path.abspath(str(args.output)))
 output.mkdir(parents=True, exist_ok=True)
 assert args.source_commit == 'e319fdd0d6ddc77b3d143c3885675e14ae91757e'
 assert platform.machine().lower() in ('amd64', 'x86_64'), platform.machine()
