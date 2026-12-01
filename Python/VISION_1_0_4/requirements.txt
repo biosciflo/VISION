@@ -1,0 +1,20 @@
+-c constraints.txt
+# Direct dependencies for the Python 3.8 legacy application.
+numpy==1.24.4
+scipy==1.10.1
+matplotlib==3.7.3
+scikit-image==0.19.3
+scikit-learn==1.3.0
+aicsimageio==4.10.0
+seaborn==0.13.2
+seaborn-image==0.9.0
+pandas==1.5.3
+tifffile==2022.4.8
+PyQt5==5.15.10
+sympy==1.13.3
+readlif==0.6.5
+nd2reader==3.3.0
+czifile==2019.7.2
+xmltodict==0.14.2
+XlsxWriter==3.2.0
+imageio==2.27.0
